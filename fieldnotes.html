@@ -288,6 +288,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 
 .note-entry .note-date{margin:-4px 0 16px;color:var(--slate);font-size:.85rem}
 .note-body h4{margin:24px 0 8px;font-size:1.03rem}
+
+/* Styles for illustrated notes loaded into the expandable index. */
+.note-body .brand-figure{margin:28px 0 32px;max-width:100%}
+.note-body .brand-figure-frame{border:1px solid var(--line);border-radius:10px;overflow-x:auto;background:#fff}
+.note-body .brand-figure svg{display:block;width:100%;height:auto;max-width:100%}
+.note-body .brand-figure figcaption{font-size:.85rem;color:var(--slate);margin:10px 0 0;line-height:1.5}
+.note-body .technical-aside{margin:24px 0;padding:18px 20px;border:1px solid var(--line);border-left:3px solid var(--orange);border-radius:10px;background:var(--soft)}
+.note-body .technical-aside h4{color:var(--purple);font-weight:750;line-height:1.35;margin:0 0 16px}
+.note-body .technical-aside p{margin:0 0 12px}
+.note-body .technical-aside .brand-figure{margin:18px 0 0}
+.note-body .cipher-suite{font-family:inherit;font-size:inherit;font-weight:700;overflow-wrap:anywhere}
+@media(max-width:680px){.note-body .brand-figure svg{min-width:700px}}
 </style>
 </head>
 <body>
@@ -315,6 +327,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 </div></section>
 <section class="notes-section" aria-label="Field Notes posts"><div class="container"><div class="notes-list">
 <!-- Add future notes above this article. Full text lives in notes/; this page contains summaries only. -->
+<article class="note-entry" id="tls"><h2>How the Internet Changed to Keep Your Information Safe</h2><p class="note-date"><time datetime="2026-12-06">December 6, 2026</time></p><p class="note-excerpt">The story behind the S in https://: how browsers and websites establish trust, make a shared secret, protect messages, and prepare for a post-quantum future.</p><details class="note-read" data-src="notes/tls.html"><summary>Read note</summary><div class="note-body" aria-live="polite"><p><a class="text-link" href="notes/tls.html">Open the full note →</a></p></div></details></article>
 <article class="note-entry" id="business-verification"><h2>When a Legitimate Business Can&#x27;t Prove It Exists</h2><p class="note-date"><time datetime="2026-11-16">November 16, 2026</time></p><p class="note-excerpt">Persona verified my business. Then another Persona verification process rejected it three times. When I asked why, an AI support agent joined the conversation and asked for information I had already provided.</p><details class="note-read" data-src="notes/business-verification.html"><summary>Read note</summary><div class="note-body" aria-live="polite"><p><a class="text-link" href="notes/business-verification.html">Open the full note →</a></p></div></details></article>
 <article class="note-entry" id="agent"><h2>Endpoint Agent Checks and Permission Validation</h2><p class="note-date"><time datetime="2026-10-28">October 28, 2026</time></p><p class="note-excerpt">A recent organizational onboarding process required running a posture-assessment on a Spaling Advisory laptop using a third-party agent.  The agent tripped the Malwarebytes anti-exploit protection, which lead to a look under the hood of what was happening.</p><details class="note-read" data-src="notes/agent.html"><summary>Read note</summary><div class="note-body" aria-live="polite"><p><a class="text-link" href="notes/agent.html">Open the full note →</a></p></div></details></article>
 <article class="note-entry" id="nox-wordpress-compromise"><h2>Website Redirects, SEO Cloaking and Recovered PHP Tools</h2><p class="note-date"><time datetime="2026-10-12">October 12, 2026</time></p><p class="note-excerpt">An investigation across three sites verified a JavaScript redirect, active SEO cloaking, and recovered PHP tools. Tracing each finding separately shows what the evidence established—and what remains under investigation.</p><details class="note-read" data-src="notes/nox-wordpress-compromise.html"><summary>Read note</summary><div class="note-body" aria-live="polite"><p><a class="text-link" href="notes/nox-wordpress-compromise.html">Open the full note →</a></p></div></details></article></div></div></section>
