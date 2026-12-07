@@ -373,11 +373,14 @@ only helps if the stranger is actually the bank. Otherwise your browser
 could establish a fraudulently encrypted connection to an impostor.</p>
 <p>The bank presents a <strong>certificate</strong>, which connects its
 website name to a public key. Your browser checks whether it trusts the
-organization that vouched for that connection between name and key. The
-bank then proves it controls the corresponding private key. The public
-key can be shared with anyone; the private key is kept by the bank.
-These are two related keys with different jobs, an example of
-<strong>asymmetric cryptography</strong>.</p>
+organization that vouched for that connection. Remember symmetric
+encryption: for a message in either direction, the sender and receiver
+use the same secret key to encrypt and decrypt. Here, the bank has two
+related keys instead. It shares its public key with anyone and keeps
+its private key secret. This is <strong>asymmetric
+cryptography</strong>. The public key can check a signature made with
+the private key. With RSA, it can also encrypt a starting value that
+only the private key can recover.</p>
 <p>In TLS 1.2, the website can use its private key to
 <strong>sign</strong> part of the opening conversation. The browser
 checks that signature with the public key in the certificate. Think of
@@ -394,7 +397,8 @@ others watch</h3>
 secret from which both sides can make encryption keys. One TLS 1.2
 option was <strong>RSA key exchange</strong>: the browser chose a random
 starting value, protected it with the website's public RSA key, and sent
-it across. Only the matching private key could recover it. Both sides
+it across. TLS 1.3 calls this older method <em>RSA key transport</em>
+because the browser sends the secret to the website. Only the matching private key could recover it. Both sides
 then used that value to make a key for each direction of the visit.</p>
 <figure class="brand-figure"><div class="brand-figure-frame"><svg font-family="Arial,Helvetica,sans-serif" viewBox="0 0 1000 265" role="img" aria-labelledby="rsa-story-title rsa-story-desc"><title id="rsa-story-title">RSA sends a starting secret inside a locked box</title><desc id="rsa-story-desc">The browser makes a starting secret, locks it using the website's public key, and sends the locked box. The website opens it with its private key. A watcher sees the box but cannot open it.</desc><rect width="1000" height="265" fill="#f8f5f9"/><path d="M0 0 H1000 V18 H0" fill="#8DC63F"/><text x="40" y="57" fill="#360049" font-size="27" font-weight="700">RSA: send it in a locked box</text>
 <text x="155" y="104" fill="#360049" font-size="20" font-weight="700" text-anchor="middle">Browser</text><rect x="56" y="124" width="198" height="62" rx="8" fill="#8DC63F"/><text x="155" y="162" fill="#25142e" font-size="20" font-weight="700" text-anchor="middle">Starting secret</text>
@@ -467,7 +471,7 @@ us where a future change in computing could cause trouble.</p>
 <rect x="40" y="506" width="800" height="78" rx="6" fill="#F7941D"/><text x="60" y="551" fill="#25142e" font-weight="700">7  The underlying math must be hard to reverse</text><path d="M630 516 V574" stroke="#b96b16" stroke-width="2"/><text x="650" y="540" fill="#25142e" font-size="16">integer factorization</text><text x="650" y="562" fill="#25142e" font-size="16">and discrete logarithms</text></g></svg></div><figcaption>Follow the S down to its foundation. Different methods use different hard mathematical problems.</figcaption></figure>
 <section class="technical-aside">
 <h4>What are the hard problems beneath the keys?</h4>
-<p>RSA relies on factoring: multiplying two huge prime numbers is easy, but working out which two were used from their product is extremely hard for ordinary computers. Diffie–Hellman relies on another hard problem called the <strong>discrete logarithm</strong>: a private number can produce a public value easily, while recovering the private number from that value is hard. Elliptic-curve methods use a related problem on curves. These methods therefore need different key sizes to offer comparable protection. A shorter elliptic-curve key is not automatically easier to break.</p>
+<p>RSA relies on <strong>factoring</strong>: multiplying two huge prime numbers is easy, but working out which two were used from their product is extremely hard for ordinary computers. Diffie–Hellman relies on another hard problem called the <strong>discrete logarithm</strong>: a private number can produce a public value easily, while recovering the private number from that value is hard. Elliptic-curve methods use a related problem on curves. These methods therefore need different key sizes to offer comparable protection. A shorter elliptic-curve key is not automatically easier to break.</p>
 <figure class="brand-figure"><div class="brand-figure-frame"><svg font-family="Arial,Helvetica,sans-serif" viewBox="0 0 1000 450" role="img" aria-labelledby="math-title math-desc"><title id="math-title">Two hard math problems beneath public keys</title><desc id="math-desc">Two parallel cards compare the easy forward step and hard reverse step. RSA uses integer factorization: multiplying two huge primes is easy, recovering them from the product is hard. Diffie–Hellman and elliptic-curve methods use discrete logarithms: creating a public value from a private number is easy, recovering the private number is hard. Key sizes differ by method.</desc><rect width="1000" height="450" fill="#f8f5f9"/><path d="M0 0 H1000 V18 H0" fill="#F7941D"/><text x="40" y="65" fill="#360049" font-size="27" font-weight="700">The public key is visible. The way back is hard.</text>
 <rect x="42" y="102" width="437" height="270" rx="10" fill="white" stroke="#d9cede" stroke-width="2"/><rect x="521" y="102" width="437" height="270" rx="10" fill="white" stroke="#d9cede" stroke-width="2"/><path d="M52 102 H469 Q479 102 479 112 V161 H42 V112 Q42 102 52 102" fill="#360049"/><path d="M531 102 H948 Q958 102 958 112 V161 H521 V112 Q521 102 531 102" fill="#360049"/>
 <text x="63" y="140" fill="white" font-size="23" font-weight="700">RSA</text><text x="542" y="140" fill="white" font-size="23" font-weight="700">Diffie–Hellman and ECC</text>
@@ -535,7 +539,7 @@ a returning browser can also resume a previous connection using a
 previously shared secret.</p>
 <section class="technical-aside">
 <h4>Why did the TLS 1.3 cipher suite name get shorter?</h4>
-<p>The two names below can describe comparable protection. In TLS 1.2, the name includes the fresh exchange (ECDHE), website identity (RSA), and traffic protection (AES-GCM). TLS 1.3 requires a fresh exchange for a new certificate-based visit but chooses the exchange group and certificate separately. Its shorter suite name covers traffic protection and SHA-256, which helps make the keys. The jobs are still done.</p>
+<p>In TLS 1.2, the cipher suite name includes the exchange method (ECDHE), the website identity method (RSA), and the traffic protection method (AES-GCM). In TLS 1.3, the name lists AES-GCM and SHA-256, the hash used to help derive keys. The exchange group, such as X25519, and the certificate and signature method are negotiated separately. A new certificate-based visit still uses a fresh exchange and proves the website's identity; those choices have simply moved out of the suite name.</p>
 <figure class="brand-figure"><div class="brand-figure-frame"><svg font-family="Arial,Helvetica,sans-serif" viewBox="0 0 1000 260" role="img" aria-labelledby="f3title f3desc"><title id="f3title">Comparable cipher suite names in TLS 1.2 and TLS 1.3</title><desc id="f3desc">TLS 1.2: TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256. TLS 1.3: TLS_AES_128_GCM_SHA256. The TLS 1.3 name is shorter because the fresh exchange and website identity method are chosen separately, not because those protections disappeared.</desc>
 <rect width="1000" height="260" fill="#f8f5f9"/><path d="M0 0 H1000 V18 H0" fill="#F7941D"/>
 <text x="40" y="56" fill="#360049" font-size="19" font-weight="700">TLS 1.2</text><rect x="40" y="68" width="920" height="55" rx="8" fill="white" stroke="#e1d8e4"/><text x="60" y="103" fill="#360049" font-size="21" font-weight="700">TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</text>
@@ -553,11 +557,7 @@ computer</strong> could use the public opening messages to work out the
 temporary secret, make the visit's keys, and decrypt the rest of the
 recording. This is the concern called <strong>“harvest now, decrypt
 later.”</strong></p>
-<p>The timing matters. A stolen password can be changed. A medical
-record, a business plan, or a private conversation copied today could
-still matter years from now. We do not need to predict the date of a
-capable quantum computer to ask whether information sent now needs to
-remain private for that long.</p>
+<p>A recorded medical record, business plan, or private conversation might still be sensitive years from now. That long shelf life is why the possibility of decrypting today's recordings in the future matters, even though no one knows when a capable quantum computer will exist.</p>
 <p><strong>Post-quantum cryptography</strong> offers different
 mathematical approaches that run on today's ordinary computers and are
 designed to resist that future attack. For establishing a connection
@@ -605,18 +605,22 @@ them before they can replace today's identity methods.</p>
 secret? Who can read it? Was it changed?</strong> The technology keeps
 changing, but these questions make the long names and the next wave of
 changes easier to understand.</p>
-<p>As of early December 2026, AI-assisted research has made this work
-more urgent. Anthropic published a theoretical quantum attack on some
-forms of the mathematics behind ML-KEM. Independent reviewers found that
-its cost against the standardized versions remains far beyond practical
-reach. In a separate statement, US agencies said US AI companies had
-disclosed discoveries affecting the security of some cryptography
-currently in use. They did not identify the affected methods publicly.
-They assess that the discoveries do not pose an immediate, widespread
-threat, but urge faster upgrades. The public information reviewed here
-does not show a practical break of RSA, ECC, or the standardized
-post-quantum algorithms. The agencies' undisclosed details leave open
-which methods are affected.</p>
+<p>As of December 2026, two separate AI-assisted developments have
+increased the urgency of moving to post-quantum cryptography. First,
+Anthropic described a new quantum algorithm for certain
+structured-lattice math problems related to ML-KEM. Its advantage
+appears when one mathematical parameter grows; it does not translate
+into a practical break of standardized ML-KEM. Reviewers estimate that
+applying it to today's standards would take vastly more work than
+previously known attacks, which were already impractical.</p>
+<p>Separately, US agencies said AI companies had disclosed weaknesses
+affecting some cryptography currently in use, without naming the
+affected methods. Anthropic and OpenAI later said their findings are
+unrelated to the lattice research, do not affect NIST's post-quantum
+standards, and pose no immediate threat to the public. The agencies
+urged a faster transition. The public disclosures do not show a
+practical break of RSA or ECC, but the details of the companies'
+findings remain undisclosed.</p>
 <h3 id="sources">Sources</h3>
 <ul>
 <li><a class="text-link" href="https://www.rfc-editor.org/rfc/rfc9110.html">HTTP semantics
@@ -635,9 +639,10 @@ post-quantum standards</a>; and <a
 href="https://www.rfc-editor.org/rfc/rfc10024.html">hybrid post-quantum
 key exchange</a>.</li>
 <li><a class="text-link" href="https://cirg.org/statements/1/">CIRG's assessment of
-Anthropic's result</a> and the <a
+Anthropic's result</a>, the <a
 href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf">December
-2026 US agency statement</a>.</li>
+2026 US agency statement</a>, and the <a href="https://www.anthropic.com/news/joint-statement-cryptography">joint statement from Anthropic and OpenAI</a>.</li>
+<li>Technical review: <a class="text-link" href="https://www.linkedin.com/in/kevin-milner-a53b59182/">Kevin Milner</a> — Applied Cryptography and Protocol Verification.</li>
 </ul>
 </div></article></div></main>
 
